@@ -9,13 +9,20 @@ This repository provides an automated analytics solution for monitoring retail s
 - **Automated Reorder Point Triggers**: Flags items where stock-on-hand drops below target buffer stock based on lead times and sales velocity.
 - **Multi-Tool Integration**: Structured SQL queries feed data into Python data analysis scripts and visual dashboards in Power BI and Excel.
 
-## Repository Structure
-- `data/sample_sku_sales.csv`: Clean sample dataset containing SKU identifiers, unit costs, selling prices, units sold, and current stock on hand.
-- `sql/margin_and_reorder_analysis.sql`: Production-grade SQL queries calculating profit margins, rolling sales velocity, and dynamic stock reorder flags.
-- `README.md`: Project documentation and workflow architecture.
+## Python ETL Pipeline
 
-## Analytics & BI Workflow
-1. **Data Extraction & Clean Up**: Standardize SKU sales, pricing, and stock levels from POS systems into normalized tables.
-2. **SQL Processing**: Compute individual SKU gross margin percentages, revenue, total cost, and stock coverage days.
-3. **Inventory Reorder Alert System**: Apply conditional logic (`stock_on_hand <= safety_stock + (daily_velocity * lead_time)`) to highlight SKUs requiring immediate PO generation.
-4. **Dashboard Reporting**: Export aggregated summary metrics to Power BI and Excel for executive reporting.
+### Prerequisites
+Install the required dependencies using pandas and numpy:
+```bash
+pip install pandas numpy
+```
+
+### Usage
+Run the Python ETL pipeline script `src/margin_inventory_etl.py`:
+```bash
+python src/margin_inventory_etl.py
+```
+
+### Input and Output File Paths
+- **Input File**: `data/sample_sku_sales.csv`
+- **Output File**: `data/sku_margin_report.csv`
